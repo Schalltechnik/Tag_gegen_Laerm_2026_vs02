@@ -30,10 +30,8 @@
       text-transform: uppercase;
       transition: color 1s;
     }
-    body.done #title {
-      color: #2a4e08;
-      animation: glow 2s infinite;
-    }
+    body.done #title { color: #2a4e08; animation: glow 2s infinite; }
+
     #subtitle {
       color: #5a7a3a;
       font-size: 0.82rem;
@@ -68,11 +66,7 @@
       box-shadow: 0 0 40px rgba(58,107,14,0.35), 0 2px 16px rgba(58,107,14,0.15);
     }
 
-    .progress-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
+    .progress-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .progress-label { color: #6b7a60; font-size: 0.8rem; }
     .progress-count { color: #3a6b0e; font-size: 0.8rem; font-weight: bold; }
     .progress-track {
@@ -90,7 +84,6 @@
       transition: width 0.6s ease;
     }
 
-    /* Station */
     .station {
       background: #f2f8ea;
       border: 1px solid #c8dca8;
@@ -102,10 +95,7 @@
       align-items: center;
       gap: 1rem;
     }
-    .station.stamped {
-      background: #dff0c0;
-      border-color: #5a8f1a;
-    }
+    .station.stamped { background: #dff0c0; border-color: #5a8f1a; }
     .station.measuring {
       background: #eaf8ea;
       border-color: #3a6b0e;
@@ -125,7 +115,6 @@
     .station.stamped .station-label { color: #3a6b0e; }
     .station-code-hint { margin-left: 8px; font-size: 0.8rem; color: #5a8f1a; font-weight: normal; }
 
-    /* Input row */
     .input-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
     input[type=number] {
       background: #ffffff;
@@ -161,7 +150,6 @@
     .btn-stamp:hover { opacity: 0.88; transform: translateY(-1px); }
     .btn-stamp:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-    /* Measure button */
     .btn-measure {
       background: transparent;
       color: #3a6b0e;
@@ -174,24 +162,12 @@
       font-weight: 600;
       transition: background 0.2s, color 0.2s;
       white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
     .btn-measure:hover { background: #eef6e1; }
     .btn-measure:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-measure.active {
-      background: #3a6b0e;
-      color: white;
-      border-color: #3a6b0e;
-    }
+    .btn-measure.active { background: #3a6b0e; color: white; border-color: #3a6b0e; animation: pulse 1s infinite; }
 
-    /* Live dB display */
-    .db-live {
-      display: none;
-      margin-top: 0.6rem;
-      text-align: center;
-    }
+    .db-live { display: none; margin-top: 0.6rem; text-align: center; }
     .db-live.visible { display: block; }
     .db-number {
       font-size: 3rem;
@@ -199,30 +175,15 @@
       color: #3a6b0e;
       font-family: 'Courier New', monospace;
       line-height: 1;
-      transition: color 0.2s;
+      transition: color 0.3s;
     }
     .db-number.loud { color: #c0392b; }
-    .db-unit {
-      font-size: 0.9rem;
-      color: #6b7a60;
-      margin-top: 2px;
-      letter-spacing: 0.1em;
-    }
-    .db-hint {
-      font-size: 0.72rem;
-      color: #9aab88;
-      margin-top: 4px;
-    }
-    .db-countdown {
-      font-size: 0.75rem;
-      color: #5a8f1a;
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .db-unit { font-size: 0.9rem; color: #6b7a60; margin-top: 2px; letter-spacing: 0.1em; }
+    .db-hint { font-size: 0.72rem; color: #9aab88; margin-top: 4px; }
+    .db-countdown { font-size: 0.75rem; color: #5a8f1a; font-weight: 600; margin-top: 4px; }
 
     .error-msg { color: #c0392b; font-size: 0.78rem; margin-top: 4px; }
 
-    /* Completion */
     #completion {
       display: none;
       margin-top: 1.8rem;
@@ -262,9 +223,8 @@
     }
     @keyframes pulse {
       0%,100% { opacity: 1; }
-      50%      { opacity: 0.5; }
+      50%      { opacity: 0.6; }
     }
-    .btn-measure.active { animation: pulse 1s infinite; }
     .stamp-anim { animation: stamp 0.6s cubic-bezier(.36,.07,.19,.97); }
   </style>
 </head>
@@ -380,16 +340,16 @@
 
   <script>
     // ─── CONFIG ───────────────────────────────────────────────────────────────
-    const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzwON6baGSfUMD0Aj0ZgZ_wxzENzeHcYGducGTPgBmdijRUpFZ_JS0PMIXXGHb2g6zafA/exec';
-    const MIN_VAL = 30;
-    const MAX_VAL = 100;
-    const MEASURE_SECONDS = 5; // how long each measurement runs
+    const SHEETS_URL     = 'https://script.google.com/macros/s/AKfycbzwON6baGSfUMD0Aj0ZgZ_wxzENzeHcYGducGTPgBmdijRUpFZ_JS0PMIXXGHb2g6zafA/exec';
+    const MIN_VAL        = 30;
+    const MAX_VAL        = 100;
+    const MEASURE_SECONDS = 5;    // total measurement duration
+    const DISPLAY_INTERVAL = 500; // ms between display updates
     // ─────────────────────────────────────────────────────────────────────────
 
     const STATIONS = ['s1', 's2', 's3'];
     let state = { values: {s1:'',s2:'',s3:''}, submitted: {s1:false,s2:false,s3:false} };
 
-    // ── IDs ───────────────────────────────────────────────────────────────────
     function getOrCreateAnonId() {
       const KEY = 'stempelpass-anon-id';
       let id = null;
@@ -412,7 +372,6 @@
       try { localStorage.setItem('stempelpass-data', JSON.stringify(state)); } catch(e) {}
     }
 
-    // ── Google Sheets ─────────────────────────────────────────────────────────
     function logToSheets(station, value) {
       const params = new URLSearchParams({
         timestamp: new Date().toISOString(),
@@ -431,23 +390,20 @@
     }
 
     // ── Microphone measurement ────────────────────────────────────────────────
-    let activeMeasure = null; // track any ongoing measurement
+    let activeMeasure = null;
 
     async function startMeasure(id) {
-      // Stop any existing measurement first
       if (activeMeasure) stopMeasure(activeMeasure, false);
 
-      const btnEl      = document.getElementById('btn-measure-' + id);
-      const liveEl     = document.getElementById('db-live-' + id);
-      const numberEl   = document.getElementById('db-number-' + id);
-      const countdownEl= document.getElementById('db-countdown-' + id);
-      const stationEl  = document.getElementById('station-' + id);
-      const inputEl    = document.getElementById('input-' + id);
-      const errEl      = document.getElementById('error-' + id);
+      const btnEl       = document.getElementById('btn-measure-' + id);
+      const liveEl      = document.getElementById('db-live-' + id);
+      const numberEl    = document.getElementById('db-number-' + id);
+      const countdownEl = document.getElementById('db-countdown-' + id);
+      const stationEl   = document.getElementById('station-' + id);
+      const errEl       = document.getElementById('error-' + id);
 
       errEl.textContent = '';
 
-      // Request microphone
       let stream;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
@@ -456,9 +412,9 @@
         return;
       }
 
-      const audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
-      const source    = audioCtx.createMediaStreamSource(stream);
-      const analyser  = audioCtx.createAnalyser();
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source   = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
       analyser.fftSize = 2048;
       source.connect(analyser);
 
@@ -469,14 +425,16 @@
       btnEl.onclick = () => stopMeasure(id, true);
       liveEl.classList.add('visible');
       stationEl.classList.add('measuring');
-
       activeMeasure = id;
 
-      let maxDb = -Infinity;
+      // ── Two separate concerns:
+      //    allReadings  → every sample, averaged at the end
+      //    lastDisplay  → throttle the visible number to every 500ms
+      let allReadings = [];
+      let lastDisplay = 0;
       let secondsLeft = MEASURE_SECONDS;
       countdownEl.textContent = `Automatischer Stop in ${secondsLeft}s`;
 
-      // Countdown timer
       const countdownTimer = setInterval(() => {
         secondsLeft--;
         if (secondsLeft > 0) {
@@ -486,49 +444,58 @@
         }
       }, 1000);
 
-      // Auto-stop after MEASURE_SECONDS
       const autoStop = setTimeout(() => stopMeasure(id, true), MEASURE_SECONDS * 1000);
 
-      // Animation loop — read RMS and convert to dB
       let rafId;
-      function tick() {
+      function tick(timestamp) {
         analyser.getFloatTimeDomainData(dataArray);
         let sum = 0;
         for (let i = 0; i < dataArray.length; i++) sum += dataArray[i] * dataArray[i];
         const rms = Math.sqrt(sum / dataArray.length);
-        // Convert to dB (reference = 1.0 full scale)
-        const db = rms > 0 ? Math.round(20 * Math.log10(rms)) + 90 : 30;
-        // +90 shifts the range to approx 30–100 dB for typical environments
+        const db  = rms > 0 ? Math.round(20 * Math.log10(rms)) + 90 : 30;
 
-        numberEl.textContent = db;
-        numberEl.classList.toggle('loud', db > 80);
-        if (db > maxDb) maxDb = db;
+        allReadings.push(db); // collect every sample for the final average
+
+        // Update display only every 500ms so the number is readable
+        if (timestamp - lastDisplay >= DISPLAY_INTERVAL) {
+          lastDisplay = timestamp;
+          numberEl.textContent = db;
+          numberEl.classList.toggle('loud', db > 80);
+        }
 
         rafId = requestAnimationFrame(tick);
       }
-      tick();
+      requestAnimationFrame(tick);
 
-      // Store cleanup refs so stopMeasure can reach them
-      activeMeasure = id;
-      window['_measure_' + id] = { stream, audioCtx, rafId: () => rafId, autoStop, countdownTimer, maxDb: () => maxDb };
+      // Store refs for stopMeasure
+      window['_measure_' + id] = {
+        stream, audioCtx,
+        getRafId:     () => rafId,
+        autoStop, countdownTimer,
+        getAverage:   () => {
+          if (allReadings.length === 0) return MIN_VAL;
+          const avg = allReadings.reduce((a, b) => a + b, 0) / allReadings.length;
+          return Math.round(avg);
+        }
+      };
     }
 
     function stopMeasure(id, fillValue) {
       const ref = window['_measure_' + id];
       if (!ref) return;
 
-      cancelAnimationFrame(ref.rafId());
+      cancelAnimationFrame(ref.getRafId());
       clearTimeout(ref.autoStop);
       clearInterval(ref.countdownTimer);
       ref.stream.getTracks().forEach(t => t.stop());
       ref.audioCtx.close();
 
-      const btnEl    = document.getElementById('btn-measure-' + id);
-      const liveEl   = document.getElementById('db-live-' + id);
-      const numberEl = document.getElementById('db-number-' + id);
+      const btnEl       = document.getElementById('btn-measure-' + id);
+      const liveEl      = document.getElementById('db-live-' + id);
+      const numberEl    = document.getElementById('db-number-' + id);
       const countdownEl = document.getElementById('db-countdown-' + id);
-      const stationEl= document.getElementById('station-' + id);
-      const inputEl  = document.getElementById('input-' + id);
+      const stationEl   = document.getElementById('station-' + id);
+      const inputEl     = document.getElementById('input-' + id);
 
       btnEl.classList.remove('active');
       btnEl.textContent = '🎙 Messen';
@@ -537,22 +504,19 @@
       countdownEl.textContent = '';
 
       if (fillValue) {
-        const finalDb = ref.maxDb();
-        const clamped = Math.min(MAX_VAL, Math.max(MIN_VAL, finalDb));
-        inputEl.value = clamped;
+        const avg     = ref.getAverage();
+        const clamped = Math.min(MAX_VAL, Math.max(MIN_VAL, avg));
+        inputEl.value     = clamped;
         numberEl.textContent = clamped;
-        liveEl.classList.remove('visible');
-      } else {
-        liveEl.classList.remove('visible');
       }
 
+      liveEl.classList.remove('visible');
       delete window['_measure_' + id];
       activeMeasure = null;
     }
 
     // ── Submit & reset ────────────────────────────────────────────────────────
     function handleSubmit(id) {
-      // Stop any active measurement for this station
       if (activeMeasure === id) stopMeasure(id, true);
 
       const input = document.getElementById('input-' + id);
